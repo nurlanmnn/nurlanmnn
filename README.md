@@ -28,6 +28,10 @@ Coach's note  Will build the app instead of asking who's free.
 | **[Lenny Roasts](https://devpost.com/software/lenny-roasts)** | AI hackathon simulator with a 3D UCF campus, pitch feedback, and rankings against 106 simulated competitors | Knight Hacks IX |
 | **[Roomate](https://github.com/nurlanmnn/roomate)** | Shared expenses and everyday tasks for people who live together | Home games |
 
+## 🛫 Away games: open source
+
+I send fixes to open-source AI and dev tools. The forks live in **[nurlanmnn-open-source](https://github.com/nurlanmnn-open-source)**, and you can see the pull requests [here](https://github.com/search?q=author%3Anurlanmnn+is%3Apr+-user%3Anurlanmnn+-user%3Anurlanmnn-open-source&type=pullrequests).
+
 ## 🤝 Pick me for your team
 
 [LinkedIn](https://www.linkedin.com/in/nurlan-mammadli/) · [Portfolio](https://nurlanmammadli.vercel.app/)
