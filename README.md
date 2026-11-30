@@ -34,4 +34,4 @@ I send fixes to open-source AI and dev tools. The forks live in **[nurlanmnn-ope
 
 ## 🤝 Pick me for your team
 
-[LinkedIn](https://www.linkedin.com/in/nurlan-mammadli/) · [Portfolio](https://nurlanmammadli.vercel.app/)
+[LinkedIn](https://www.linkedin.com/in/nurlan-mammadli/) · [Portfolio](https://nurlanmammadli.vercel.app/) · [Email](mailto:nurlanmmadli1@gmail.com)
