@@ -98,7 +98,7 @@ a=f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" role="img" a
 a=a.replace('class="led b0x"','class="led"')
 open('assets/free-kick.svg','w').write(a)
 # ---------- starting XI ----------
-X=[('litellm',80,190),('docling',270,58),('AnythingLLM',250,146),('LlamaFactory',250,234),('LightRAG',270,314),('unsloth',480,90),('career-ops',450,190),('crewAI',480,290),('MoneyPrinterTurbo',720,70),('claw-code',770,190),('dify',720,310)]
+X=[('ruflo',80,190),('last30days-skill',270,58),('unsloth',250,146),('headroom',250,234),('daily_stock_analysis',270,314),('MoneyPrinterTurbo',480,90),('career-ops',450,190),('OmniRoute',480,290),('ui-ux-pro-max-skill',720,70),('claw-code',770,190),('dify',720,310)]
 seq=[0,2,6,1,5,8,6,7,3,10,9]; T2=15; kb=''; css=''; pas=''
 st=86/len(seq)
 for k,i in enumerate(seq):
@@ -111,7 +111,7 @@ for i,ts in tch.items():
     css+=f'.m{i}{{animation:m{i} {T2}s infinite}}@keyframes m{i}{{{fr}}}\n'
 e=(len(seq)-1)*st+st*.42
 marks=''.join(f'<g transform="translate({x} {y})"><g class="m{i}"><circle r="17" fill="#ffc904" stroke="#15181f" stroke-width="2.500"/><text y="6" font-size="16" fill="#15181f">{[1,2,4,5,3,8,6,10,7,9,11][i]}</text></g><text y="38" font-size="20" class="nm">{n}</text></g>' for i,(n,x,y) in enumerate(X))
-b=f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 380" role="img" aria-labelledby="t"><title id="t">Starting XI of open-source repos I have merged fixes into: {', '.join(x[0] for x in X)}</title>
+b=f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 380" role="img" aria-labelledby="t"><title id="t">Starting XI: the most-starred open-source repos I have merged fixes into: {', '.join(x[0] for x in X)}</title>
 <defs><clipPath id="frame"><rect width="960" height="380" rx="14"/></clipPath><radialGradient id="v" cx=".5" cy=".5" r=".75"><stop offset=".5" stop-opacity="0"/><stop offset="1" stop-opacity=".45"/></radialGradient></defs>
 <style>.ps{{stroke-dasharray:100 200;opacity:0}}.nm{{paint-order:stroke;stroke:#0d3f20;stroke-width:5px;stroke-linejoin:round}}
 .bl{{transform:translate(99px,177px);animation:bl {T2}s linear infinite}}@keyframes bl{{{kb}{e:.2f}%{{animation-timing-function:ease-in}}{e+3:.2f}%,93%{{transform:translate(938px,168px);opacity:1}}95%{{transform:translate(938px,168px);opacity:0}}95.100%{{transform:translate(99px,177px);opacity:0}}98%,100%{{transform:translate(99px,177px);opacity:1}}}}

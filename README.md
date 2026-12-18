@@ -32,7 +32,7 @@ Scout's note  Scores late, usually against bugs.
 
 ## ✈️ Away matches: open source
 
-[<img src="assets/starting-xi.svg" alt="A starting XI of repos I have merged fixes into: litellm, docling, AnythingLLM, LlamaFactory, LightRAG, unsloth, career-ops, crewAI, MoneyPrinterTurbo, claw-code and dify" width="100%">](https://github.com/search?q=author%3Anurlanmnn+is%3Apr+is%3Amerged+-user%3Anurlanmnn+-user%3Anurlanmnn-open-source+-user%3As4nsec+-user%3AXavierS31+-user%3Arschreiber95&type=pullrequests)
+[<img src="assets/starting-xi.svg" alt="A starting XI of the most-starred repos I have merged fixes into: claw-code, ui-ux-pro-max-skill, dify, MoneyPrinterTurbo, OmniRoute, career-ops, last30days-skill, ruflo, unsloth, headroom and daily_stock_analysis" width="100%">](https://github.com/search?q=author%3Anurlanmnn+is%3Apr+is%3Amerged+-user%3Anurlanmnn+-user%3Anurlanmnn-open-source+-user%3As4nsec+-user%3AXavierS31+-user%3Arschreiber95&type=pullrequests)
 
 [![Merged pull requests](https://img.shields.io/github/issues-search?query=author%3Anurlanmnn%20is%3Apr%20is%3Amerged%20-user%3Anurlanmnn%20-user%3Anurlanmnn-open-source%20-user%3As4nsec%20-user%3AXavierS31%20-user%3Arschreiber95&label=merged%20PRs&style=for-the-badge&color=FFC904&labelColor=0C1630&logo=github)](https://github.com/search?q=author%3Anurlanmnn+is%3Apr+is%3Amerged+-user%3Anurlanmnn+-user%3Anurlanmnn-open-source+-user%3As4nsec+-user%3AXavierS31+-user%3Arschreiber95&type=pullrequests)
 
