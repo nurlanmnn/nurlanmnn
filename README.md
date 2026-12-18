@@ -27,7 +27,7 @@ Coach's note  Will build the app instead of asking who's free.
 | **[FlashPlanner](https://devpost.com/software/flashplanner)** | AI trip planner that builds timed city itineraries around your interests, budget, opening hours, weather, and travel times | ShellHacks 2026 |
 | **[Lenny Roasts](https://devpost.com/software/lenny-roasts)** | AI hackathon simulator with a 3D UCF campus, pitch feedback, and rankings against 106 simulated competitors | Knight Hacks IX |
 | **[Qaychi](https://qaychi.vercel.app)** | Barber booking for Azerbaijan in three languages: pick a shop, barber, and time, with no-show tracking and home visits ([code](https://github.com/nurlanmnn/qaychi)) | Home games |
-| **[Schema Sentinel](https://github.com/rschreiber95/schema-sentinel)** | Team project in progress: finds the Python, TypeScript, and C# code that a Protobuf schema change would break | UCF Senior Design |
+| **[Schema Sentinel](https://github.com/nurlanmnn/schema-sentinel-lab)** | Catches Protobuf schema changes, finds the affected Python, TypeScript, and C# code, drafts a patch, and tests it before a human approves | UCF Senior Design |
 | **[Roomate](https://github.com/nurlanmnn/roomate)** | Shared expenses and everyday tasks for people who live together | Home games |
 
 ## 🛫 Away games: open source
