@@ -22,6 +22,9 @@ G5={'N':['10001','11001','10101','10011','10001','10001','10001'],'U':['10001']*
 'A':['01110','10001','10001','11111','10001','10001','10001'],'M':['10001','11011','10101','10101','10001','10001','10001'],
 'D':['11110','10001','10001','10001','10001','10001','11110'],'I':['01110']+['00100']*5+['01110'],
 'H':['10001','10001','10001','11111','10001','10001','10001'],'O':['01110']+['10001']*5+['01110'],' ':['00000']*7,
+'S':['01111','10000','10000','01110','00001','00001','11110'],'C':['01111','10000','10000','10000','10000','10000','01111'],
+'E':['11111','10000','10000','11110','10000','10000','11111'],'G':['01111','10000','10000','10111','10001','10001','01111'],
+'✨':['0001000','0001000','0011100','1111111','0011100','0001000','0001000'],
 '♥':['0110110','1111111','1111111','1111111','0111110','0011100','0001000']}
 def stamp(grid,word,row,col):
     for ch in word:
@@ -32,7 +35,20 @@ def stamp(grid,word,row,col):
         col+=len(g[0])+1
 def width(word): return sum(len(G5[ch][0])+1 for ch in word)-1
 A={}; stamp(A,'NURLAN',1,(NC-width('NURLAN'))//2); stamp(A,'MAMMADLI',10,(NC-width('MAMMADLI'))//2)
-C={}; w=width('HI MOM')+2+7; c0=(NC-w)//2; stamp(C,'HI MOM',5,c0); stamp(C,'♥',5,c0+width('HI MOM')+2)
+# AI-slop sign: a hand with six digits and garbled text, the way image generators get it wrong
+C={}; TX=18; stamp(C,'SOCCRE',1,TX+(NC-TX-width('SOCCRE'))//2)
+w2=width('GOLA')+2+7; c2=TX+(NC-TX-w2)//2; stamp(C,'GOLA',10,c2)
+SPK={}; stamp(SPK,'✨',10,c2+width('GOLA')+2)
+HAND=set()
+for f,top in zip((5,7,9,11,13),(3,1,0,1,3)):
+    HAND|={(r,f) for r in range(top,8)}
+HAND|={(r,c) for r in range(8,16) for c in range(4,15) if not ((r==15) and c in (4,14))}
+HAND|={(r,c) for r in (16,17) for c in range(6,13)}
+HAND|={(9,3),(10,3),(8,2),(9,2),(7,1),(8,1),(6,1)}
+def cfill(r,c):
+    if (r,c) in HAND: return 'sk'
+    if (r,c) in SPK: return 'sp'
+    return 'wh' if (r,c) in C else 'pu'
 def ballc(r,c):
     dx,dy=(c-26.5)*1.0,(r-8.5)*1.0; d=math.hypot(dx,dy)
     if d>7.7: return 'g1' if (c//6)%2 else 'g2'
@@ -52,7 +68,7 @@ for r in range(NR):
         x=X0+c*CS+R.randint(-1,1); y=Y0+r*CS+R.randint(-1,1); d=f'M{x} {y}h15v14h-15z'; dl=f'd{c*2+r}'
         cells+=f'<path d="{d}" fill="{R.choice(crowdcols)}"/>'
         cells+=f'<path d="{d}" class="B {dl} {ballc(r,c)}"/>'
-        cells+=f'<path d="{d}" class="C {dl} {"wh" if (r,c) in C else "rd"}"/>'
+        cells+=f'<path d="{d}" class="C {dl} {cfill(r,c)}"/>'
         cells+=f'<path d="{d}" class="{"AL" if (r,c) in ILATE else "A"} {dl} {"y" if (r,c) in A else "n"}"/>'
         if (r,c)==GAG: cells+=f'<path d="{d}" class="G {dl}"/>'
     rows+=f'<g class="bob{r%3}">{cells}</g>'
@@ -68,13 +84,13 @@ gag=(f'.G{{transform:scaleY(0);transform-box:fill-box;transform-origin:center;fi
 # pitch invader: a dog chasing a ball, a steward who gives up
 dog='''<g class="dogb"><path d="M-9 -7l-3 7M-5 -7l-2 7M5 -7l2 7M9 -7l3 7" stroke="#6b4423" stroke-width="2.600" stroke-linecap="round"/></g><ellipse cy="-10" rx="12" ry="5.500" fill="#8b5a2b"/><path d="M-11 -12q-6-4-8-9" stroke="#8b5a2b" stroke-width="2.600" fill="none" stroke-linecap="round" class="tail"/><circle cx="12" cy="-15" r="5" fill="#8b5a2b"/><path d="M14 -16l7 2-6 3z" fill="#8b5a2b"/><path d="M9 -20l-2 6 4-2z" fill="#4a2e14"/><circle cx="13.500" cy="-16" r="1" fill="#111"/>'''
 stew='''<g class="legs"><path d="M-3 -12l-4 12M3 -12l4 12" stroke="#1b2235" stroke-width="3.200" stroke-linecap="round"/></g><rect x="-6" y="-27" width="12" height="16" rx="3" fill="#c6f03a"/><path d="M-6 -21h12" stroke="#e8e8ec" stroke-width="1.600"/><circle cy="-32" r="5" fill="#c98f63"/><path d="M-6 -24l-6 7M6 -24l6 7" stroke="#c6f03a" stroke-width="3" stroke-linecap="round"/>'''
-a=f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" role="img" aria-labelledby="t d"><title id="t">Nurlan Mammadli</title><desc id="d">A card tifo in a stadium stand. A wave of fans flips their cards to spell NURLAN MAMMADLI (one fan holds his card the wrong way round and fixes it late), then a giant soccer ball, then HI MOM. A dog runs onto the pitch after a ball and the steward gives up chasing it.</desc>
+a=f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" role="img" aria-labelledby="t d"><title id="t">Nurlan Mammadli</title><desc id="d">A card tifo in a stadium stand. A wave of fans flips their cards to spell NURLAN MAMMADLI (one fan holds his card the wrong way round and fixes it late), then a giant soccer ball, then an AI-slop sign: a hand with six fingers, the garbled words SOCCRE GOLA and a sparkle. A dog runs onto the pitch after a ball and the steward gives up chasing it.</desc>
 <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#05070d"/><stop offset="1" stop-color="#111a30"/></linearGradient>
 <linearGradient id="grass" x2="0" y2="1"><stop stop-color="#1f7a3c"/><stop offset="1" stop-color="#145a2b"/></linearGradient>
 <radialGradient id="lamp"><stop stop-color="#fffbe6" stop-opacity=".9"/><stop offset=".25" stop-color="#fff6cf" stop-opacity=".25"/><stop offset="1" stop-color="#fff6cf" stop-opacity="0"/></radialGradient>
 <clipPath id="frame"><rect width="960" height="400" rx="14"/></clipPath></defs>
 <style>
-.y{{fill:#ffc904}}.n{{fill:#0d1530}}.w{{fill:#f4f6fb}}.k{{fill:#14161c}}.g1{{fill:#1f7a3c}}.g2{{fill:#17652f}}.wh{{fill:#fff}}.rd{{fill:#c8102e}}
+.y{{fill:#ffc904}}.n{{fill:#0d1530}}.w{{fill:#f4f6fb}}.k{{fill:#14161c}}.g1{{fill:#1f7a3c}}.g2{{fill:#17652f}}.wh{{fill:#fff}}.pu{{fill:#3a1888}}.sk{{fill:#f2c39a}}.sp{{fill:#ffd84d}}
 {flip('A',1.0,7.9,default_hidden=False)}{flip('AL',3.3,7.9,default_hidden=False)}{flip('B',7.6,11.9)}{flip('C',11.6,14.75,instant_out=False)}{gag}{DL}
 .bob0,.bob1,.bob2{{animation:bob 1.6s ease-in-out infinite alternate}}.bob1{{animation-delay:-.5s}}.bob2{{animation-delay:-1.1s}}@keyframes bob{{to{{transform:translateY(-1.500px)}}}}
 .led{{animation:led 22s linear infinite}}@keyframes led{{to{{transform:translateX(-1300px)}}}}
