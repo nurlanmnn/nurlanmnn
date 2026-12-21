@@ -16,7 +16,7 @@ flash=''.join(f'<circle cx="{R.randint(10,950)}" cy="{R.randint(62,170)}" r="{R.
 def lamp(x): return f'<path d="M{x} 70V22" stroke="#2a3350" stroke-width="5"/><rect x="{x-34}" y="8" width="68" height="24" rx="3" fill="#2a3350"/>'+''.join(f'<circle cx="{x-24+i*16}" cy="{14+j*11}" r="4.200" fill="#fffbe6"/>' for i in range(4) for j in range(2))+f'<circle cx="{x}" cy="20" r="120" fill="url(#lamp)" class="glow"/>'
 ball='<circle r="17" fill="#fff"/><g fill="#15181f"><path d="M0-6.500L6.200-2L3.800 5.300H-3.800L-6.200-2z"/><path d="M0-17a17 17 0 0 1 6 1.100L0-11.500L-6-15.900A17 17 0 0 1 0-17zM16.200-5.200a17 17 0 0 1 .3 8.700L11.500-1.500zM-16.200-5.200a17 17 0 0 0-.3 8.700L-11.500-1.500zM11.500 12.500A17 17 0 0 1 4.500 16.400L6.500 9.500zM-11.500 12.500A17 17 0 0 0-4.500 16.400L-6.500 9.500z"/></g><circle r="17" fill="url(#bs)"/>'
 # ---------- banner: card tifo in the stand ----------
-T=16; NC,NR,CS=54,18,17; X0=(960-NC*CS)//2; Y0=36
+T=16; SPD=0.7; NC,NR,CS=54,18,17; X0=(960-NC*CS)//2; Y0=36
 G5={'N':['10001','11001','10101','10011','10001','10001','10001'],'U':['10001']*6+['01110'],
 'R':['11110','10001','10001','11110','10100','10010','10001'],'L':['10000']*6+['11111'],
 'A':['01110','10001','10001','11111','10001','10001','10001'],'M':['10001','11011','10101','10101','10001','10001','10001'],
@@ -72,14 +72,14 @@ for r in range(NR):
         cells+=f'<path d="{d}" class="{"AL" if (r,c) in ILATE else "A"} {dl} {"y" if (r,c) in A else "n"}"/>'
         if (r,c)==GAG: cells+=f'<path d="{d}" class="G {dl}"/>'
     rows+=f'<g class="bob{r%3}">{cells}</g>'
-DL=''.join(f'.d{i}{{animation-delay:{i*.011:.3f}s}}' for i in range(NC*2+NR))
+DL=''.join(f'.d{i}{{animation-delay:{i*.011*SPD:.4f}s}}' for i in range(NC*2+NR))
 def flip(name,t_in,t_out,instant_out=True,default_hidden=True):
     p=lambda t:f'{t/T*100:.2f}%'
     out=f'{p(t_out)}{{transform:scaleY(1)}}{p(t_out+.01)},100%{{transform:scaleY(0)}}' if instant_out else f'{p(t_out)}{{transform:scaleY(1)}}{p(t_out+.28)},100%{{transform:scaleY(0)}}'
     hid='transform:scaleY(0);' if default_hidden else ''
-    return f'.{name}{{{hid}transform-box:fill-box;transform-origin:center;animation:{name} {T}s infinite;animation-fill-mode:backwards}}@keyframes {name}{{0%,{p(t_in)}{{transform:scaleY(0)}}{p(t_in+.28)}{{transform:scaleY(1)}}{out}}}'
+    return f'.{name}{{{hid}transform-box:fill-box;transform-origin:center;animation:{name} {T*SPD:g}s infinite;animation-fill-mode:backwards}}@keyframes {name}{{0%,{p(t_in)}{{transform:scaleY(0)}}{p(t_in+.28)}{{transform:scaleY(1)}}{out}}}'
 p=lambda t:f'{t/T*100:.2f}%'
-gag=(f'.G{{transform:scaleY(0);transform-box:fill-box;transform-origin:center;fill:#ff5fa2;animation:G {T}s infinite;animation-fill-mode:backwards}}'
+gag=(f'.G{{transform:scaleY(0);transform-box:fill-box;transform-origin:center;fill:#ff5fa2;animation:G {T*SPD:g}s infinite;animation-fill-mode:backwards}}'
      f'@keyframes G{{0%,{p(1)}{{transform:scaleY(0)}}{p(1.28)},{p(2.2)}{{transform:scaleY(1)}}{p(2.35)}{{transform:rotate(14deg)}}{p(2.5)}{{transform:rotate(-14deg)}}{p(2.65)}{{transform:rotate(12deg)}}{p(2.8)}{{transform:rotate(-10deg)}}{p(3.2)}{{transform:rotate(0)}}{p(3.45)},100%{{transform:scaleY(0)}}}}')
 # pitch invader: a dog chasing a ball, a steward who gives up
 dog='''<g class="dogb"><path d="M-9 -7l-3 7M-5 -7l-2 7M5 -7l2 7M9 -7l3 7" stroke="#6b4423" stroke-width="2.600" stroke-linecap="round"/></g><ellipse cy="-10" rx="12" ry="5.500" fill="#8b5a2b"/><path d="M-11 -12q-6-4-8-9" stroke="#8b5a2b" stroke-width="2.600" fill="none" stroke-linecap="round" class="tail"/><circle cx="12" cy="-15" r="5" fill="#8b5a2b"/><path d="M14 -16l7 2-6 3z" fill="#8b5a2b"/><path d="M9 -20l-2 6 4-2z" fill="#4a2e14"/><circle cx="13.500" cy="-16" r="1" fill="#111"/>'''
@@ -94,11 +94,11 @@ a=f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" role="img" a
 {flip('A',1.0,7.9,default_hidden=False)}{flip('AL',3.3,7.9,default_hidden=False)}{flip('B',7.6,11.9)}{flip('C',11.6,14.75,instant_out=False)}{gag}{DL}
 .bob0,.bob1,.bob2{{animation:bob 1.6s ease-in-out infinite alternate}}.bob1{{animation-delay:-.5s}}.bob2{{animation-delay:-1.1s}}@keyframes bob{{to{{transform:translateY(-1.500px)}}}}
 .led{{animation:led 22s linear infinite}}@keyframes led{{to{{transform:translateX(-1300px)}}}}
-.dog{{transform:translateX(-80px);animation:dog {T}s linear infinite}}@keyframes dog{{0%,{p(8.6)}{{transform:translateX(-80px)}}{p(12.6)},100%{{transform:translateX(1060px)}}}}
-.pb{{transform:translateX(-50px);animation:pb {T}s linear infinite}}@keyframes pb{{0%,{p(8.3)}{{transform:translateX(-50px)}}{p(12.1)},100%{{transform:translateX(1080px)}}}}
+.dog{{transform:translateX(-80px);animation:dog {T*SPD:g}s linear infinite}}@keyframes dog{{0%,{p(8.6)}{{transform:translateX(-80px)}}{p(12.6)},100%{{transform:translateX(1060px)}}}}
+.pb{{transform:translateX(-50px);animation:pb {T*SPD:g}s linear infinite}}@keyframes pb{{0%,{p(8.3)}{{transform:translateX(-50px)}}{p(12.1)},100%{{transform:translateX(1080px)}}}}
 .pbs{{animation:pbs .5s linear infinite}}@keyframes pbs{{to{{transform:rotate(360deg)}}}}
-.st{{transform:translateX(-60px);animation:st {T}s infinite}}@keyframes st{{0%,{p(9.4)}{{transform:translateX(-60px)}}{p(11.6)}{{transform:translateX(420px);animation-timing-function:ease-out}}{p(12.2)},{p(14.6)}{{transform:translateX(470px)}}{p(14.61)},100%{{transform:translateX(-60px)}}}}
-.stb{{animation:stb {T}s infinite}}@keyframes stb{{0%,{p(12.2)}{{transform:none}}{p(12.5)},{p(14.6)}{{transform:translateY(4px) rotate(24deg)}}{p(14.61)},100%{{transform:none}}}}
+.st{{transform:translateX(-60px);animation:st {T*SPD:g}s infinite}}@keyframes st{{0%,{p(9.4)}{{transform:translateX(-60px)}}{p(11.6)}{{transform:translateX(420px);animation-timing-function:ease-out}}{p(12.2)},{p(14.6)}{{transform:translateX(470px)}}{p(14.61)},100%{{transform:translateX(-60px)}}}}
+.stb{{animation:stb {T*SPD:g}s infinite}}@keyframes stb{{0%,{p(12.2)}{{transform:none}}{p(12.5)},{p(14.6)}{{transform:translateY(4px) rotate(24deg)}}{p(14.61)},100%{{transform:none}}}}
 .legs,.dogb{{animation:lg .22s linear infinite alternate}}@keyframes lg{{to{{transform:scaleX(-1)}}}}
 .tail{{transform-origin:-11px -12px;animation:tl .25s linear infinite alternate}}@keyframes tl{{to{{transform:rotate(-30deg)}}}}
 @media (prefers-reduced-motion:reduce){{*{{animation:none!important}}}}
