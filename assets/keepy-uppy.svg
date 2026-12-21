@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 260" role="img" aria-labelledby="t d"><title id="t">Nurlan Mammadli</title><desc id="d">Nurlan Mammadli, CS at UCF, building AI tools and apps. A soccer ball bounces in place, juggled on a dark green pitch.</desc>
+<defs><linearGradient id="bg" x1="0" x2="1"><stop stop-color="#0b1f15"/><stop offset="1" stop-color="#12331f"/></linearGradient>
+<radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop stop-color="#2f8f55" stop-opacity=".35"/><stop offset="1" stop-color="#2f8f55" stop-opacity="0"/></radialGradient>
+<clipPath id="frame"><rect width="960" height="260" rx="14"/></clipPath><clipPath id="bc"><circle r="33"/></clipPath></defs>
+<style>
+.b{animation:b 1.1s cubic-bezier(.33,0,.67,1) infinite alternate}@keyframes b{0%{transform:translateY(0)}100%{transform:translateY(-92px)}}
+.r{animation:r 2.2s linear infinite}@keyframes r{to{transform:rotate(360deg)}}
+.sh{transform-origin:770px 214px;animation:sh 1.1s cubic-bezier(.33,0,.67,1) infinite alternate}@keyframes sh{to{transform:scale(.55);opacity:.35}}
+.sq{transform-origin:0 34px;animation:sq 2.2s infinite}@keyframes sq{0%,96%{transform:none}100%{transform:scale(1.06,.92)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<g clip-path="url(#frame)"><rect width="960" height="260" fill="url(#bg)"/>
+<g fill="none" stroke="#fff" stroke-opacity=".08" stroke-width="2"><path d="M770 0V260"/><circle cx="770" cy="130" r="90"/><rect x="40" y="-2" width="880" height="264"/></g>
+<circle cx="770" cy="150" r="150" fill="url(#glow)"/>
+<text x="64" y="118" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-weight="800" font-size="54" fill="#fff" letter-spacing="-1">Nurlan Mammadli</text>
+<text x="66" y="156" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-weight="600" font-size="19" fill="#ffc904">CS @ UCF  ·  building AI tools &amp; apps</text>
+<rect x="66" y="180" width="44" height="4" rx="2" fill="#ffc904"/>
+<ellipse class="sh" cx="770" cy="214" rx="34" ry="7" fill="#000" opacity=".55"/>
+<g transform="translate(770 178)"><g class="b"><g class="sq"><g class="r"><circle r="34" fill="#f7f8fa"/><g fill="#15181f"><path d="M0.0 -11.0 L10.5 -3.4 L6.5 8.9 L-6.5 8.9 L-10.5 -3.4Z"/></g><g clip-path="url(#bc)" fill="#15181f"><path d="M27.0 -37.2 L31.0 -24.9 L20.6 -17.3 L10.1 -24.9 L14.1 -37.2Z"/><path d="M43.7 14.2 L33.3 21.8 L22.8 14.2 L26.8 1.9 L39.8 1.9Z"/><path d="M0.0 46.0 L-10.5 38.4 L-6.5 26.1 L6.5 26.1 L10.5 38.4Z"/><path d="M-43.7 14.2 L-39.8 1.9 L-26.8 1.9 L-22.8 14.2 L-33.3 21.8Z"/><path d="M-27.0 -37.2 L-14.1 -37.2 L-10.1 -24.9 L-20.6 -17.3 L-31.0 -24.9Z"/></g><path d="M0.0 -11.0L0.0 -24.0M0.0 -24.0L17.6 -24.3M0.0 -24.0L-17.6 -24.3" stroke="#15181f" stroke-width="1.800" fill="none"/><path d="M10.5 -3.4L22.8 -7.4M22.8 -7.4L28.5 9.3M22.8 -7.4L17.6 -24.3" stroke="#15181f" stroke-width="1.800" fill="none"/><path d="M6.5 8.9L14.1 19.4M14.1 19.4L0.0 30.0M14.1 19.4L28.5 9.3" stroke="#15181f" stroke-width="1.800" fill="none"/><path d="M-6.5 8.9L-14.1 19.4M-14.1 19.4L-28.5 9.3M-14.1 19.4L0.0 30.0" stroke="#15181f" stroke-width="1.800" fill="none"/><path d="M-10.5 -3.4L-22.8 -7.4M-22.8 -7.4L-17.6 -24.3M-22.8 -7.4L-28.5 9.3" stroke="#15181f" stroke-width="1.800" fill="none"/><circle r="34" fill="none" stroke="#15181f" stroke-opacity=".3" stroke-width="1.500"/><path d="M-21 -21a30 30 0 0 1 16-9" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".75" fill="none"/></g></g></g></g>
+</g></svg>
