@@ -25,12 +25,13 @@ for row in range(7):
     for x in range(-4,966,13):
         c=R.choice(cols); crowd+=f'<circle cx="{x+R.randint(-3,3)}" cy="{y+R.randint(-2,2)}" r="4.600" fill="{c}"'+(f' class="c{R.randint(1,3)}"' if R.random()<.5 else '')+'/>'
 flash=''.join(f'<circle cx="{R.randint(10,950)}" cy="{R.randint(62,170)}" r="{R.choice([2.5,3.5,5])}" class="fl f{i%4}"/>' for i in range(30))
-conf=''.join(f'<rect x="{R.randint(430,955)}" y="-12" width="{R.choice([6,8])}" height="{R.choice([10,13])}" rx="1" fill="{R.choice(["#ffc904","#fff","#ffc904","#111","#ffe48a"])}" class="cf" style="--x:{R.randint(-70,70)}px;--y:{R.randint(120,400)}px;--r:{R.randint(300,1100)}deg;animation-delay:{R.random()*.8:.2f}s"/>' for _ in range(60))
+conf=''.join(f'<rect x="{R.randint(590,950)}" y="-12" width="{R.choice([6,8])}" height="{R.choice([10,13])}" rx="1" fill="{R.choice(["#ffc904","#fff","#ffc904","#111","#ffe48a"])}" class="cf" style="--x:{R.randint(-70,70)}px;--y:{R.randint(120,400)}px;--r:{R.randint(300,1100)}deg;animation-delay:{R.random()*.8:.2f}s"/>' for _ in range(44))
 GX0,GX1,GY0,GY1=650,880,140,238
 net=''.join(f'M{x} {GY0}L{GX0+14+(x-GX0)*(GX1-GX0-28)/(GX1-GX0):.0f} {GY1-10}' for x in range(GX0,GX1+1,12))+''.join(f'M{GX0} {y}H{GX1}' for y in range(GY0,GY1,11))
 stripes=''.join(f'<path d="M{480+(x-480)*.55:.0f} 212L{480+(x+120-480)*.55:.0f} 212L{480+(x+120-480)*1.9:.0f} 400L{480+(x-480)*1.9:.0f} 400z" fill="#fff" opacity=".055"/>' for x in range(-480,1500,240))
 wall=''.join(f'<g transform="translate({x} 290) scale(.66)"><g class="j{i%2}">{player("#b3261e","#7d1712","#b3261e",skin=s)}</g></g>' for i,(x,s) in enumerate([(612,'#8d5a3b'),(635,'#e0ac86'),(658,'#c98f63'),(681,'#6f452c')]))
-board=lambda t:''.join(f'<text x="{x}" y="203">{t[k%len(t)]}</text>' for k,x in enumerate(range(20,1960,194)))
+PW=194
+board=lambda t,bg,fg:''.join(f'<rect x="{x}" y="188" width="{PW-2}" height="22" fill="{bg[k%2]}"/><text x="{x+PW/2-1}" y="204" text-anchor="middle" fill="{fg}">{t[k%len(t)]}</text>' for k,x in enumerate(range(0,PW*10,PW)))
 def lamp(x): return f'<path d="M{x} 70V22" stroke="#2a3350" stroke-width="5"/><rect x="{x-34}" y="8" width="68" height="24" rx="3" fill="#2a3350"/>'+''.join(f'<circle cx="{x-24+i*16}" cy="{14+j*11}" r="4.200" fill="#fffbe6"/>' for i in range(4) for j in range(2))+f'<circle cx="{x}" cy="20" r="120" fill="url(#lamp)" class="glow"/>'
 ball='<circle r="17" fill="#fff"/><g fill="#15181f"><path d="M0-6.500L6.200-2L3.800 5.300H-3.800L-6.200-2z"/><path d="M0-17a17 17 0 0 1 6 1.100L0-11.500L-6-15.900A17 17 0 0 1 0-17zM16.200-5.200a17 17 0 0 1 .3 8.700L11.500-1.500zM-16.200-5.200a17 17 0 0 0-.3 8.700L-11.500-1.500zM11.500 12.500A17 17 0 0 1 4.500 16.400L6.500 9.500zM-11.500 12.500A17 17 0 0 0-4.500 16.400L-6.500 9.500z"/></g><circle r="17" fill="url(#bs)"/>'
 a=f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" role="img" aria-labelledby="t d"><title id="t">Nurlan Mammadli</title><desc id="d">A stoppage-time free kick curls over the wall into the top corner. Final score: Nurlan 3, Bugs 2</desc>
@@ -65,20 +66,25 @@ a=f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" role="img" a
 @keyframes aL{{0%,15%{{transform:rotate(0)}}20%{{transform:rotate(48deg)}}28%,34%{{transform:rotate(8deg)}}38%,88%{{transform:rotate(142deg)}}100%{{transform:rotate(0)}}}}
 @keyframes aR{{0%,34%{{transform:rotate(0)}}38%,88%{{transform:rotate(-142deg)}}100%{{transform:rotate(0)}}}}
 .j0,.j1{{animation:jp {T}s infinite}}.j1{{animation-name:jq}}@keyframes jp{{0%,21%{{transform:translateY(0);animation-timing-function:ease-out}}24.500%{{transform:translateY(-24px);animation-timing-function:ease-in}}28%,100%{{transform:translateY(0)}}}}@keyframes jq{{0%,21.500%{{transform:translateY(0);animation-timing-function:ease-out}}25%{{transform:translateY(-18px);animation-timing-function:ease-in}}28.500%,100%{{transform:translateY(0)}}}}
-.gk{{animation:gk {T}s infinite}}@keyframes gk{{0%,12%{{transform:translate(0,0)}}16%{{transform:translate(-7px,0)}}20%{{transform:translate(5px,0)}}26%{{transform:translate(0,0);animation-timing-function:ease-out}}33.500%{{transform:translate(28px,-20px) rotate(50deg);animation-timing-function:ease-in}}39%,100%{{transform:translate(52px,-7px) rotate(84deg)}}}}
-.gL{{transform-origin:-14px -74px;animation:gL {T}s infinite}}.gR{{transform-origin:14px -74px;animation:gR {T}s infinite}}@keyframes gL{{0%,26%{{transform:rotate(38deg)}}33%,100%{{transform:rotate(165deg)}}}}@keyframes gR{{0%,26%{{transform:rotate(-38deg)}}33%,100%{{transform:rotate(-165deg)}}}}
+.gk{{animation:gk {T}s infinite}}@keyframes gk{{0%,12%{{transform:translate(0,0)}}16%{{transform:translate(6px,0)}}20%{{transform:translate(-4px,0)}}23%{{transform:translate(0,0);animation-timing-function:ease-out}}29%{{transform:translate(-30px,-24px) rotate(-52deg);animation-timing-function:ease-in}}34%,100%{{transform:translate(-58px,-6px) rotate(-86deg)}}}}
+.gL{{transform-origin:-14px -74px;animation:gL {T}s infinite}}.gR{{transform-origin:14px -74px;animation:gR {T}s infinite}}@keyframes gL{{0%,23%{{transform:rotate(38deg)}}29%,100%{{transform:rotate(165deg)}}}}@keyframes gR{{0%,23%{{transform:rotate(-38deg)}}29%,100%{{transform:rotate(-165deg)}}}}
 .net{{transform-origin:650px 238px;animation:nt {T}s ease-out infinite}}@keyframes nt{{0%,34%{{transform:none}}35.500%{{transform:scale(1.050,1.070) skewX(-2deg)}}38%{{transform:scale(.985,.980)}}40.500%{{transform:scale(1.018,1.020)}}44%,100%{{transform:none}}}}
 .rip{{opacity:0;transform-origin:861px 160px;animation:rp {T}s ease-out infinite}}@keyframes rp{{0%,33.900%{{opacity:0;transform:scale(.2)}}34%{{opacity:1;transform:scale(.2)}}42%,100%{{opacity:0;transform:scale(3.500)}}}}
 .cf{{opacity:0;transform-box:fill-box;transform-origin:center;animation:cf {T}s linear infinite}}@keyframes cf{{0%,34.500%{{opacity:0;transform:translate(0,0)}}35%{{opacity:1}}82%{{opacity:1}}90%,100%{{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r))}}}}
 .s3{{opacity:0;animation:b1x {T}s step-end infinite}}.s2{{animation:b0x {T}s step-end infinite}}@keyframes b1x{{0%{{opacity:0}}35%,97%{{opacity:1}}100%{{opacity:0}}}}@keyframes b0x{{0%{{opacity:1}}35%,97%{{opacity:0}}100%{{opacity:1}}}}
 .pop{{transform-origin:176px 282px;animation:pp {T}s ease-out infinite}}@keyframes pp{{0%,34.500%{{transform:scale(1)}}37%{{transform:scale(1.120)}}41%,100%{{transform:scale(1)}}}}
+.cam{{transform-origin:790px 200px;animation:cam {T}s ease-in-out infinite}}@keyframes cam{{0%,12%{{transform:scale(1)}}33%,66%{{transform:scale(1.09)}}80%,100%{{transform:scale(1)}}}}
+.fls{{opacity:0;animation:fs {T}s ease-out infinite}}@keyframes fs{{0%,34.800%{{opacity:0}}35%{{opacity:.95}}39%,100%{{opacity:0}}}}
+.lt{{transform:translateX(-480px);animation:lt {T}s infinite}}@keyframes lt{{0%,37%{{transform:translateX(-480px);animation-timing-function:cubic-bezier(.2,.8,.2,1)}}41%,85%{{transform:translateX(0);animation-timing-function:ease-in}}88%,100%{{transform:translateX(-480px)}}}}
+.ltw{{transform:scaleX(0);transform-origin:152px 0;animation:lw {T}s infinite}}@keyframes lw{{0%,39%{{transform:scaleX(0);animation-timing-function:cubic-bezier(.2,.8,.2,1)}}43%,100%{{transform:scaleX(1)}}}}
+.dot{{animation:dt 1.2s step-end infinite}}@keyframes dt{{50%{{opacity:.25}}}}
 .cut{{opacity:0;animation:ct {T}s linear infinite}}@keyframes ct{{0%{{opacity:1}}4%,94%{{opacity:0}}99%,100%{{opacity:1}}}}
 @media (prefers-reduced-motion:reduce){{*{{animation:none!important}}}}
 </style>
 <g clip-path="url(#frame)"><rect width="960" height="400" fill="url(#sky)"/>
-<path d="M0 58Q480 34 960 58V190H0z" fill="#10172a"/>{crowd}<rect y="40" width="960" height="150" fill="url(#dim)"/><g fill="#fff">{flash}</g>
+<g class="cam"><path d="M0 58Q480 34 960 58V190H0z" fill="#10172a"/>{crowd}<rect y="40" width="960" height="150" fill="url(#dim)"/><g fill="#fff">{flash}</g>
 {lamp(545)}{lamp(905)}
-<rect y="186" width="960" height="26" fill="#0b0d13"/><g font-family="{F}" font-weight="800" font-size="16" letter-spacing="1.500"><g class="led b0x"><g class="b0" fill="#ffc904">{board(['PICKUP UCF','OPEN SOURCE','QAYCHI','UCF'])}</g></g><g class="b1" fill="#fff">{board(['GOAL! GOAL!'])}</g></g>
+<rect y="186" width="960" height="26" fill="#0b0d13"/><g font-family="{F}" font-weight="800" font-size="14" letter-spacing="1.600"><g class="led"><g class="b0">{board(['PICKUP UCF','OPEN SOURCE','QAYCHI','SCHEMA SENTINEL'],['#111827','#0d1220'],'#ffc904')}</g><g class="b1">{board(['GOAL!','GOAL!'],['#ffc904','#f2bb00'],'#111')}</g></g></g>
 <rect y="212" width="960" height="188" fill="url(#grass)"/>{stripes}
 <g stroke="#fff" stroke-opacity=".6" stroke-width="2.200" fill="none"><path d="M0 238H960M560 238L528 312H1002L970 238M618 238L606 260H924L912 238"/></g>
 <g class="net"><path d="{net}" stroke="#fff" stroke-opacity=".42" stroke-width=".9" fill="none"/></g>
@@ -86,16 +92,16 @@ a=f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" role="img" a
 <path d="M{GX0} {GY1}V{GY0}H{GX1}V{GY1}" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
 <g transform="translate(765 240) scale(.7)"><g class="gk">{player('#19b5c9','#0c5f6b','#19b5c9',arms='g')}</g></g>
 <g fill="#000" opacity=".28"><ellipse cx="647" cy="291" rx="52" ry="4"/><ellipse class="bsh" cx="522" cy="367" rx="16" ry="4"/></g>{wall}
-<rect width="520" height="400" fill="url(#shade)"/>
+</g><rect width="520" height="400" fill="url(#shade)"/><g class="cam">
 <g class="trail" fill="none" stroke="url(#tr)" stroke-linecap="round"><path class="draw" pathLength="100" d="{pth}" stroke-width="13" opacity=".22"/><path class="draw" pathLength="100" d="{pth}" stroke-width="4"/></g>
 <g class="ball"><g class="spin">{ball}</g></g>
 <g transform="translate(484 366) scale(1.200)"><g class="run"><ellipse rx="22" ry="4" opacity=".28"/><g class="step">{player('#ffc904','#15181f','#ffc904','10','#15181f','a','kick')}</g></g></g>
-{conf}<rect class="cut" x="0" width="960" height="400" fill="#05080f"/>
+{conf}</g><rect class="cut" x="0" width="960" height="400" fill="#05080f"/>
 <g font-family="{F}" font-weight="800" font-size="76" letter-spacing="-1.800" fill="#fff"><text x="48" y="144">Nurlan</text><text x="48" y="222">Mammadli</text></g>
-<g class="pop" font-family="{F}" font-weight="800" font-size="22" text-anchor="middle"><rect x="50" y="262" width="252" height="40" rx="6" fill="#f4f6fb"/><path d="M56 262h66v40H56a6 6 0 0 1-6-6v-28a6 6 0 0 1 6-6z" fill="#ffc904"/><path d="M220 262h76a6 6 0 0 1 6 6v28a6 6 0 0 1-6 6h-76z" fill="#b3261e"/><text x="86" y="290" fill="#15181f">NUR</text><text x="261" y="290" fill="#fff">BUGS</text><g fill="#15181f"><text class="s2" x="171" y="290">2 – 2</text><text class="s3" x="171" y="290">3 – 2</text></g></g>
-<g font-family="{M}" font-weight="700" font-size="20" fill="#ffc904"><text class="s2" x="52" y="334">90+3'  FREE KICK</text><text class="s3" x="52" y="334">90+3'  TOP CORNER!</text></g>
+<g font-family="{M}" font-weight="700" font-size="17" letter-spacing=".5" fill="#ffc904"><text x="52" y="270">#10 · AI TOOLS &amp; APPS · UCF '27</text></g>
+<g font-family="{F}" font-weight="800" font-size="17" text-anchor="middle"><rect x="24" y="22" width="318" height="34" rx="6" fill="#0b0f1a" fill-opacity=".9" stroke="#fff" stroke-opacity=".12"/><path d="M30 22h52v34H30a6 6 0 0 1-6-6V28a6 6 0 0 1 6-6z" fill="#ffc904"/><rect x="82" y="22" width="68" height="34" fill="#f4f6fb"/><rect x="150" y="22" width="68" height="34" fill="#b3261e"/><rect class="fls" x="82" y="22" width="68" height="34" fill="#ffc904"/><text x="53" y="45" fill="#15181f">NUR</text><text x="184" y="45" fill="#fff">BUGS</text><g fill="#15181f"><text class="s2" x="116" y="45">2 – 2</text><text class="s3" x="116" y="45">3 – 2</text></g><circle class="dot" cx="236" cy="39" r="4.500" fill="#ff3b30"/><text x="288" y="45" font-family="{M}" font-weight="700" fill="#fff">90+3'</text></g>
+<g class="lt"><rect x="48" y="306" width="104" height="46" fill="#ffc904"/><text x="100" y="338" text-anchor="middle" font-family="{F}" font-weight="900" font-size="25" fill="#15181f">GOAL</text><g class="ltw"><rect x="152" y="306" width="246" height="46" fill="#0b0f1a" fill-opacity=".92"/><rect x="152" y="349" width="246" height="3" fill="#ffc904"/><text x="168" y="327" font-family="{F}" font-weight="800" font-size="17" fill="#fff">N. MAMMADLI  #10</text><text x="168" y="343" font-family="{M}" font-weight="700" font-size="12" fill="#9aa3b5">90+3' · FREE KICK · TOP CORNER</text></g></g>
 </g></svg>'''
-a=a.replace('class="led b0x"','class="led"')
 open('assets/free-kick.svg','w').write(a)
 # ---------- starting XI ----------
 X=[('ruflo',80,190),('last30days-skill',270,58),('unsloth',250,146),('headroom',250,234),('daily_stock_analysis',270,314),('MoneyPrinterTurbo',480,90),('career-ops',450,190),('OmniRoute',480,290),('ui-ux-pro-max-skill',720,70),('claw-code',770,190),('dify',720,310)]
