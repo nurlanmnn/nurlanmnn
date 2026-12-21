@@ -1,4 +1,4 @@
-<img src="assets/free-kick.svg" alt="Nurlan Mammadli" width="100%">
+<img src="assets/penalty-shootout.svg" alt="Nurlan Mammadli" width="100%">
 
 **CS student at UCF. I build AI tools and apps, and one of them just launched on the App Store.**
 
