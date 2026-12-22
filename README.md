@@ -1,6 +1,6 @@
 <img src="assets/keepy-uppy.svg" alt="Nurlan Mammadli" width="100%">
 
-**CS student at UCF. I build AI tools and apps, and one of them just launched on the App Store.**
+**CS student at UCF. I build AI tools and apps. One is live on the App Store, and another just launched on npm.**
 
 ```text
 PLAYER PROFILE
@@ -13,6 +13,14 @@ Skills        Python · JavaScript · TypeScript · React
               Node.js · CI/CD
 Scout's note  Scores late, usually against bugs.
 ```
+
+## 🪲 New signing: plantbug
+
+**Just launched, open source.** Your AI agent's tests pass, but would they catch a bug? plantbug plants realistic bugs in the lines a pull request changed, reruns the tests, and shows which bugs got past the keeper. On 18 real agent-written PRs, the tests missed 56 of 120.
+
+It works with TypeScript, JavaScript, and Python, as a CLI, a GitHub Action, or an agent skill.
+
+[![plantbug on GitHub](https://img.shields.io/badge/Star_it_on-GitHub-FFC904?style=for-the-badge&logo=github&logoColor=white&labelColor=0C1630)](https://github.com/nurlanmnn/plantbug) [![plantbug on npm](https://img.shields.io/npm/v/plantbug?style=for-the-badge&logo=npm&logoColor=white&label=npm&color=CB3837&labelColor=0C1630)](https://www.npmjs.com/package/plantbug)
 
 ## ⚽ On the pitch: PickUp UCF
 
