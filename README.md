@@ -11,7 +11,6 @@ Home ground   Orlando, FL
 Last club     AI Platform, Brown & Brown
 Skills        Python · JavaScript · TypeScript · React
               Node.js · CI/CD
-Scout's note  Scores late, usually against bugs.
 ```
 
 ## 🪲 New signing: plantbug
